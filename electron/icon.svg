@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="62" fill="#ff4b33"/>
+  <!-- 一卷标签纸：圆环外半径 70、内半径 26，纸带与圆环同为 44 粗，末端拉出 -->
+  <path fill="#fff" fill-rule="evenodd" d="M110 198A70 70 0 1 1 175 154H207a9 9 0 0 1 9 9V189a9 9 0 0 1-9 9ZM110 102a26 26 0 1 0 0 52 26 26 0 0 0 0-52Z"/>
+</svg>

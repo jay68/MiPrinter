@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标签铺</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-roll="white">
+
+<header id="top">
+  <span class="brand">标签铺</span>
+  <input id="name" aria-label="标签名称" maxlength="40" spellcheck="false">
+  <button class="ico" id="undo" data-i="arrow-u-up-left" title="撤销 Ctrl+Z"></button>
+  <button class="ico" id="redo" data-i="arrow-u-up-right" title="重做 Ctrl+Y"></button>
+  <button class="ico" id="new" data-i="file-plus" title="新建空白标签"></button>
+  <button class="ico" id="save" data-i="floppy-disk" title="保存到我的标签 Ctrl+S"></button>
+  <button class="ico" id="png" data-i="download-simple" title="导出为图片"></button>
+  <span class="grow"></span>
+  <button id="link" data-state="off"><i class="led"></i><span>连接打印机</span></button>
+  <button id="print" title="Ctrl+P" aria-expanded="false">打印设置</button>
+</header>
+
+<main id="stage" tabindex="0" aria-label="标签画布">
+  <div id="mat">
+    <div id="machine"><i class="seam"></i><i class="led"></i><button id="knob" data-i="printer" title="打印这一张"></button><i class="lip"></i></div>
+    <div id="feed">
+      <div id="paper">
+        <div id="area"><canvas id="dots"></canvas><div id="limits"></div><div id="over"></div></div>
+        <div id="lenh" title="拖动改变标签长度"></div>
+      </div>
+      <div id="ruler"></div>
+      <div id="size"></div>
+    </div>
+  </div>
+</main>
+
+<div id="tray" role="toolbar" aria-label="添加内容">
+  <button data-add="text"><i data-i="text-t"></i>文字</button>
+  <button data-add="qr"><i data-i="qr-code"></i>二维码</button>
+  <button data-add="bar"><i data-i="barcode"></i>条形码</button>
+  <button data-add="img"><i data-i="image"></i>图片</button>
+  <button data-add="line"><i data-i="minus"></i>线条</button>
+  <button data-add="rect"><i data-i="rectangle"></i>方框</button>
+</div>
+<div id="view">
+  <span id="rownav" hidden><button class="ico" id="prev" data-i="caret-left" title="上一行"></button><span id="rowlab"></span><button class="ico" id="next" data-i="caret-right" title="下一行"></button></span>
+  <button class="ico" id="pixel" data-i="grid-nine" aria-pressed="false" title="看真实打印点阵"></button>
+  <button class="ico" id="zout" data-i="minus" title="缩小"></button>
+  <button class="ico" id="zfit" data-i="corners-out" title="适合窗口"></button>
+  <button class="ico" id="zin" data-i="plus" title="放大"></button>
+</div>
+<div id="warn" role="status"></div>
+
+<section id="shelf">
+  <div id="tabs" role="tablist">
+    <button role="tab" data-tab="preset">预设</button>
+    <button role="tab" data-tab="icon">图案</button>
+    <button role="tab" data-tab="deco">花边</button>
+    <button role="tab" data-tab="font">字体</button>
+    <button role="tab" data-tab="mine">我的标签</button>
+    <button role="tab" data-tab="batch">批量打印</button>
+    <span class="grow"></span>
+    <label id="find"><i data-i="magnifying-glass"></i><input id="q" type="search" placeholder="搜图案，比如 螺母、猫、注意" spellcheck="false"></label>
+    <button class="ico" id="fold" data-i="caret-down" title="收起素材架" aria-expanded="true"></button>
+  </div>
+  <div id="chips"></div>
+  <div id="goods"></div>
+  <div id="batch" hidden>
+    <textarea id="raw" spellcheck="false" aria-label="表格数据" placeholder="从 Excel 复制整块表格粘贴到这里&#10;第一行是列名，后面每行打一张&#10;&#10;名称&#9;位置&#10;螺丝 M3×8&#9;A-01&#10;螺丝 M4×10&#9;A-02"></textarea>
+    <div class="tb"><div id="cols"></div><div id="rows"></div></div>
+  </div>
+</section>
+
+<aside id="side">
+  <div id="props"></div>
+  <form id="pform" hidden>
+    <div class="ph"><h2>打印设置</h2><button type="button" class="ico" id="pcancel" data-i="x" title="返回编辑"></button></div>
+    <div id="dev"></div>
+    <div id="prange"></div>
+    <div class="line"><span>份数</span><span class="step"><button type="button" data-step="-1" aria-label="减少">−</button><input type="number" id="copies" min="1" max="99" value="1"><button type="button" data-step="1" aria-label="增加">+</button></span></div>
+    <label class="line" id="seqwrap"><span>序号从</span><input type="number" id="seq" min="0" value="1"></label>
+    <label class="line"><span>每张打完停下，等我裁切</span><input type="checkbox" class="sw" id="pause"></label>
+    <label class="line"><span>头尾倒转出纸</span><input type="checkbox" class="sw" id="flip"></label>
+    <div class="grow"></div>
+    <progress id="prog" hidden></progress>
+    <p id="pmsg" role="status"></p>
+    <button id="pgo">开始打印</button>
+    <button type="button" id="pstop" hidden>打完这张就停</button>
+  </form>
+</aside>
+
+<div id="toast" role="status" hidden></div>
+<input type="file" id="pick" hidden>
+
+<script src="core.js"></script>
+<script src="icons.js"></script>
+<script src="art.js"></script>
+<script src="screw.js"></script>
+<script src="render.js"></script>
+<script src="presets.js"></script>
+<script src="printer.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

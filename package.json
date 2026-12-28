@@ -1,0 +1,35 @@
+{
+  "name": "miprinter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "米家标签打印机（MJBQDYJ1-WC）的电脑排版与蓝牙直连打印程序",
+  "main": "electron/main.js",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "start": "node scripts/assets.mjs && electron .",
+    "test": "node test/run.mjs",
+    "shots": "node scripts/shots.mjs",
+    "icon": "electron scripts/icon.cjs",
+    "build": "node scripts/assets.mjs && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@chinese-fonts/dyh": "^3.0.0",
+    "@chinese-fonts/hcqyt": "^2.0.0",
+    "@electron/packager": "^20.3.1",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/fusion-pixel-12px-proportional-sc": "^6.0.0",
+    "@fontsource/ma-shan-zheng": "^6.0.0",
+    "@fontsource/pacifico": "^6.0.0",
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/zcool-kuaile": "^6.0.0",
+    "@fontsource/zcool-qingke-huangyou": "^6.0.0",
+    "@fontsource/zcool-xiaowei": "^6.0.0",
+    "@fontsource/zhi-mang-xing": "^6.0.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "electron": "^45.8.2",
+    "lxgw-wenkai-webfont": "^1.7.0"
+  }
+}
